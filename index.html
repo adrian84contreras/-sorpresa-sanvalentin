@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para ti...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        .container:active {
+            cursor: grabbing;
+        }
+
+        .pages-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .page.left {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .page.right {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #c94b4b;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .heart {
+            font-size: 4em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .date-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .final-link {
+            display: inline-block;
+            background: #ff385c;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .final-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 56, 92, 0.4);
+        }
+
+        .progress {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: #ff6b9d;
+            transform: scale(1.3);
+        }
+
+        .swipe-hint {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 107, 157, 0.6);
+            font-size: 0.9em;
+            animation: fadeInOut 3s ease-in-out infinite;
+            z-index: 100;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .arrow-hint {
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="pages-wrapper">
+            <!-- Página 1 -->
+            <div class="page active" id="page1">
+                <div class="heart">💕</div>
+                <h1>Feliz San Valentín</h1>
+                <p>Amor mío, hoy quiero regalarte algo especial...</p>
+                <p>Algo que sé que te va a encantar...</p>
+            </div>
+
+            <!-- Página 2 -->
+            <div class="page" id="page2">
+                <div class="heart">✨</div>
+                <h2>Una escapada</h2>
+                <p>Algo que tanto estamos deseando...</p>
+                <p>Un lugar donde crear nuevos recuerdos juntos.</p>
+            </div>
+
+            <!-- Página 3 -->
+            <div class="page" id="page3">
+                <div class="heart">🗓️</div>
+                <h2>He reservado...</h2>
+                <div class="date-box">
+                    29 - 31 de Mayo
+                </div>
+                <p>¡Ya está todo reservado y listo para nosotros! 🎉</p>
+            </div>
+
+            <!-- Página 4 -->
+            <div class="page" id="page4">
+                <div class="heart">🏡</div>
+                <h2>¡Nuestro refugio!</h2>
+                <p>He encontrado el lugar perfecto para nosotros...</p>
+                <a href="https://www.google.com/aclk?sa=L&ai=DChsSEwihoeSXgcqSAxX1BQYAHT0KL6EYACICCAEQABoCd3M&co=1&sph&sig=AOD64_3JVSFG2fqfEJw9ZnZhJKs8HMe5aw&q&adurl&ved=2ahUKEwjL3NqXgcqSAxXQZqQEHVpNOsAQ0Qx6BAg2EAE" 
+                   class="final-link" 
+                   target="_blank">
+                   Ver nuestro Airbnb 🏠
+                </a>
+            </div>
+
+            <!-- Página 5 - Extra Final -->
+            <div class="page" id="page5">
+                <div class="heart">🎁</div>
+                <h2>¡Pero espera...!</h2>
+                <p style="font-size: 1.3em; color: #c94b4b;">¡Hay una sorpresa más!</p>
+                <p>Este vale incluye <strong>DOS</strong> escapadas juntos 💑</p>
+                <p style="font-size: 1em; color: #666;">Un fin de semana extra antes del 29-31 de mayo,<br/>¡tú eliges cuándo! 🗓️✨</p>
+                <p style="font-size: 1em; color: #ff6b9d; font-style: italic; margin-top: 30px;">
+                    "Porque cada momento contigo es especial, y quiero que disfrutemos al máximo. Te amo ❤️"
+                </p>
+                <p style="font-size: 0.9em; margin-top: 30px; color: #999;">
+                    ¡Empecemos a planear nuestras aventuras! 🌟
+                </p>
+            </div>
+        </div>
+
+        <!-- Indicador de progreso -->
+        <div class="progress">
+            <div class="progress-dot active" data-page="1"></div>
+            <div class="progress-dot" data-page="2"></div>
+            <div class="progress-dot" data-page="3"></div>
+            <div class="progress-dot" data-page="4"></div>
+            <div class="progress-dot" data-page="5"></div>
+        </div>
+
+        <!-- Hint de deslizar -->
+        <div class="swipe-hint" id="swipeHint">
+            <span class="arrow-hint">←</span> Desliza <span class="arrow-hint">→</span>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 5;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let isDragging = false;
+
+        const container = document.getElementById('container');
+        const swipeHint = document.getElementById('swipeHint');
+
+        function updatePage(newPage) {
+            if (newPage < 1 || newPage > totalPages) return;
+
+            const oldPage = document.getElementById(`page${currentPage}`);
+            const newPageElement = document.getElementById(`page${newPage}`);
+
+            // Ocultar hint después del primer swipe
+            if (currentPage === 1) {
+                swipeHint.style.display = 'none';
+            }
+
+            // Determinar dirección
+            const direction = newPage > currentPage ? 'left' : 'right';
+
+            // Actualizar indicadores
+            document.querySelector(`.progress-dot[data-page="${currentPage}"]`).classList.remove('active');
+            document.querySelector(`.progress-dot[data-page="${newPage}"]`).classList.add('active');
+
+            // Animar transición
+            oldPage.classList.remove('active');
+            oldPage.classList.add(direction === 'left' ? 'left' : 'right');
+
+            newPageElement.classList.remove('left', 'right');
+            newPageElement.classList.add('active');
+
+            currentPage = newPage;
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                updatePage(currentPage + 1);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                updatePage(currentPage - 1);
+            }
+        }
+
+        // Touch events para móvil
+        container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        // Mouse events para escritorio
+        container.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            touchStartX = e.clientX;
+        });
+
+        container.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+        });
+
+        container.addEventListener('mouseup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            touchEndX = e.clientX;
+            handleSwipe();
+        });
+
+        container.addEventListener('mouseleave', () => {
+            isDragging = false;
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - siguiente página
+                    nextPage();
+                } else {
+                    // Swipe right - página anterior
+                    prevPage();
+                }
+            }
+        }
+
+        // Teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                nextPage();
+            } else if (e.key === 'ArrowLeft') {
+                prevPage();
+            }
+        });
+
+        // Ocultar hint después de 5 segundos
+        setTimeout(() => {
+            if (swipeHint) {
+                swipeHint.style.transition = 'opacity 1s';
+                swipeHint.style.opacity = '0';
+                setTimeout(() => swipeHint.style.display = 'none', 1000);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
